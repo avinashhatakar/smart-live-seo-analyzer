@@ -1,25 +1,35 @@
 # 🚀 Smart Live SEO Analyzer V3.5
 
-
-
 **GitHub Pages Edition | AI-powered Website Audit Platform**
 
-[![Live Website](https://img.shields.io/badge/Live-Website-brightgreen)](https://avinashhatakar.github.io/smart-live-seo-analyzer/)
+[![Live Website](https://img.shields.io/badge/Frontend-Live-brightgreen)](https://avinashhatakar.github.io/smart-live-seo-analyzer/Smart-Live-SEO-Analyzer-V3.5/frontend/)
 [![Source Code](https://img.shields.io/badge/GitHub-Source-black)](https://github.com/avinashhatakar/smart-live-seo-analyzer)
 [![Downloads](https://img.shields.io/badge/Download-Releases-blue)](https://github.com/avinashhatakar/smart-live-seo-analyzer/releases)
 ![Version](https://img.shields.io/badge/Version-3.5-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-purple)
+![Backend](https://img.shields.io/badge/Backend-Not%20Connected-orange)
 ![Status](https://img.shields.io/badge/Status-Development-orange)
 
-## 🌐 Live Website
+## 🌐 Live Website & Downloads
 
-[![Launch Live Website](https://img.shields.io/badge/Launch-Live%20Website-brightgreen)](https://avinashhatakar.github.io/smart-live-seo-analyzer/Smart-Live-SEO-Analyzer-V3.5/frontend/)
-
-[🚀 Open Smart Live SEO Analyzer V3.5](https://avinashhatakar.github.io/smart-live-seo-analyzer/Smart-Live-SEO-Analyzer-V3.5/frontend/)
+- [Launch Live Website](https://avinashhatakar.github.io/smart-live-seo-analyzer/Smart-Live-SEO-Analyzer-V3.5/frontend/)
+- [GitHub Repository](https://github.com/avinashhatakar/smart-live-seo-analyzer)
 - [Download ZIP from Releases](https://github.com/avinashhatakar/smart-live-seo-analyzer/releases)
 - [Download Repository Source](https://github.com/avinashhatakar/smart-live-seo-analyzer/archive/refs/heads/main.zip)
 
-The Pages URL is the intended frontend address; deployment has not been independently verified. A separately deployed PHP backend is required for live audits. The repository ZIP contains only the files committed to the main branch; publish the complete frontend/backend package as a release asset separately.
+> **Deployment notice:** The frontend is live on GitHub Pages. Backend source files are included in the project and uploaded to the repository, but the PHP/MySQL backend is not deployed or connected to the live frontend. GitHub Pages cannot execute PHP or MySQL. Live audits, remote image analysis and AI requests require a separately hosted backend.
+
+## 📊 Current deployment status
+
+| Component | Status |
+| --- | --- |
+| GitHub Pages frontend | Live (dashboard shown in deployment screenshot) |
+| Backend source files | Included; [browse backend source](https://github.com/avinashhatakar/smart-live-seo-analyzer/tree/main/Smart-Live-SEO-Analyzer-V3.5/backend) |
+| PHP API connection | Not connected |
+| MySQL database connection | Pending |
+| Live SEO scanning, image analysis and AI | Not available through the live frontend until backend connection is configured and tested |
+
+The repository ZIP contains committed source files. A dedicated release ZIP is available only if published as a release asset.
 
 ## 📖 About
 
@@ -58,7 +68,7 @@ TESTING.txt
 
 ## ⚙️ Deployment
 
-1. Upload the contents of `frontend/` to the repository root. Enable Settings → Pages → main → / (root).
+1. The current GitHub Pages deployment uses `Smart-Live-SEO-Analyzer-V3.5/frontend/` under the repository root. Keep Settings → Pages → main → / (root).
 2. Deploy `backend/` on separate HTTPS PHP 8.2+ hosting with cURL, DOM and PDO MySQL enabled.
 3. Create a MySQL database and import the schema (on cPanel omit CREATE DATABASE and USE statements).
 4. Configure private server settings: `SEO_DSN`, `SEO_DB_USER`, `SEO_DB_PASSWORD`, `SEO_SESSION_SECRET`, `SEO_FRONTEND_ORIGINS` and `SEO_BACKEND_ORIGIN`.
@@ -74,7 +84,7 @@ Keep database credentials, API keys and signing secrets server-side. Disable SMA
 
 ## 🧪 Testing & Limitations
 
-The supplied V3.5 testing report records 80 successful checks across syntax, unit, HTTP and browser fixture tests. Actual GitHub Pages deployment, live MySQL, external scanning, AI integration and cross-origin browser integration remain unverified. Persistent image caching and production security verification are pending. SVG support is restricted; Playwright and Lighthouse remain separate CLI workers.
+The supplied V3.5 testing report records 80 successful checks across syntax, unit, HTTP and browser fixture tests. The GitHub Pages dashboard is visible in the deployment screenshot. Live MySQL, external scanning, AI integration and cross-origin browser integration remain unverified. Persistent image caching and production security verification are pending. SVG support is restricted; Playwright and Lighthouse remain separate CLI workers.
 
 ## 👨‍💻 Developer
 
