@@ -1,0 +1,45 @@
+No syntax errors detected in ./config.php
+No syntax errors detected in ./svg.php
+No syntax errors detected in ./advanced.php
+No syntax errors detected in ./image_lib.php
+No syntax errors detected in ./admin.php
+No syntax errors detected in ./tests/images.php
+No syntax errors detected in ./tests/rate.php
+No syntax errors detected in ./tests/core.php
+No syntax errors detected in ./index.php
+No syntax errors detected in ./rate.php
+No syntax errors detected in ./image.php
+No syntax errors detected in ./ai.php
+No syntax errors detected in ./core.php
+No syntax errors detected in ./api.php
+PASS public IPv4
+PASS loopback blocked
+PASS private blocked
+PASS CGNAT blocked
+PASS IPv6 blocked
+PASS relative URL
+PASS scheme blocked
+PASS PNG metadata
+PASS hash
+PASS tracking host
+PASS tracking size
+PASS normal image
+PASS reject 0
+PASS reject 1
+PASS rate 1
+PASS rate 2
+PASS rate 3
+PASS rate 4
+PASS rate 5
+PASS rate 6
+PASS rate 7
+PASS app syntax
+PASS service worker syntax
+PASS queue pause and resume timer
+PASS SVG basic
+PASS SVG script
+PASS SVG external
+PASS SVG css
+PASS SVG entity
+
+Actual run: 43 checks (14 PHP syntax, 14 existing PHP checks, 7 rate checks, 2 JS syntax, 1 timer, 5 SVG). No live HTTP, MySQL, browser integration or Windows setup test. PHP lacks curl, DOM, PDO MySQL. Timer test uses simulated clock.

@@ -1,0 +1,2 @@
+<?php
+return ['local_development'=>getenv('SMARTSEO_LOCAL_DEV')==='1','local_image_limit'=>2000,'public_image_limit'=>200,'dsn'=>getenv('SEO_DSN')?:'mysql:host=127.0.0.1;dbname=smart_seo;charset=utf8mb4','user'=>getenv('SEO_DB_USER')?:'root','password'=>getenv('SEO_DB_PASSWORD')?:'','ai_endpoint'=>getenv('SEO_AI_ENDPOINT')?:'','ai_model'=>getenv('SEO_AI_MODEL')?:'','ai_key'=>getenv('SEO_AI_KEY')?:''];

@@ -1,0 +1,4 @@
+<?php
+require __DIR__.'/../image_lib.php';
+$png=base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=');
+$m=inspectImage($png);$tests=['PNG metadata'=>$m['width']===1&&$m['height']===1&&$m['bytes']===strlen($png),'hash'=>$m['hash']===hash('sha256',$png),'tracking host'=>trackingImage(['url'=>'https://www.google-analytics.com/g/collect']),'tracking size'=>trackingImage(['url'=>'https://example.com/a.png','width'=>1,'height'=>1]),'normal image'=>!trackingImage(['url'=>'https://example.com/a.png'])];foreach(['<svg xmlns="http://www.w3.org/2000/svg"/>','<html>bad</html>'] as $i=>$bad){try{inspectImage($bad);$tests['reject '.$i]=false;}catch(Exception $e){$tests['reject '.$i]=true;}}foreach($tests as $n=>$ok){echo ($ok?'PASS ':'FAIL ').$n.PHP_EOL;if(!$ok)exit(1);}
