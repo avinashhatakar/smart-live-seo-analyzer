@@ -1,0 +1,2 @@
+<?php
+require __DIR__.'/../core.php';$tests=[['public IPv4',publicIp('8.8.8.8')],['loopback blocked',!publicIp('127.0.0.1')],['private blocked',!publicIp('192.168.1.1')],['CGNAT blocked',!publicIp('100.64.0.1')],['IPv6 blocked',!publicIp('::1')],['relative URL',absoluteUrl('https://example.com/a/b','c')==='https://example.com/a/c'],['scheme blocked',absoluteUrl('https://example.com','javascript:alert(1)')===null]];foreach($tests as [$n,$ok]){echo ($ok?'PASS ':'FAIL ').$n.PHP_EOL;if(!$ok)exit(1);}

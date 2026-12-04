@@ -1,0 +1,2 @@
+<?php
+require __DIR__.'/../transport.php';$key=str_repeat('a',64);$t=anonymousToken(['session_secret'=>$key]);$cases=[tokenOwner($t,$key)!==null,tokenOwner($t.'x',$key)===null,tokenOwner($t,str_repeat('b',64))===null,tokenOwner($t,$key,time()+7201)===null,tokenOwner('',$key)===null,tokenOwner(anonymousToken(['session_secret'=>$key]),$key)!==tokenOwner($t,$key)];foreach($cases as $i=>$ok){if(!$ok)exit(1);echo 'PASS token '.($i+1).PHP_EOL;}

@@ -1,0 +1,3 @@
+<?php
+function advancedInventory($x,$base){$out=[];foreach(['script[@src]'=>'src','link[@href]'=>'href','video[@src]'=>'src','audio[@src]'=>'src','source[@src]'=>'src','video[@poster]'=>'poster','iframe[@src]'=>'src'] as $tag=>$attr){foreach($x->query('//'.$tag) as $n){$u=absoluteUrl($base,$n->getAttribute($attr));if($u)$out[]=['type'=>$n->tagName,'url'=>$u];if(count($out)>=500)return $out;}}return $out;}
+function advancedChecks($x,$r){$out=[];foreach(['strict-transport-security','content-security-policy','x-frame-options','referrer-policy'] as $h)$out[]=['name'=>$h,'pass'=>isset($r['headers'][$h]),'detail'=>isset($r['headers'][$h])?'Header present':'Header absent; review applicability'];return $out;}

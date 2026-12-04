@@ -1,0 +1,84 @@
+V3.5 actual testing report
+Executed PHP CLI, Node, Python, Chromium fixture tests and PHP local HTTP tests.
+Initial gallery run timed out due to fixture URL setup; corrected fixture and reran successfully. Browser live loopback navigation was blocked by environment policy; real browser cross-origin integration remains untested. HTTP tests used urllib against PHP built-in server. PHP lacks curl, DOM and PDO MySQL; live scans, image fetch, AI, database ownership and deployment not tested. Windows setup and Apache forwarding not tested.
+
+No syntax errors detected in admin.php
+No syntax errors detected in advanced.php
+No syntax errors detected in ai.php
+No syntax errors detected in api.php
+No syntax errors detected in config.php
+No syntax errors detected in core.php
+No syntax errors detected in image.php
+No syntax errors detected in image_lib.php
+No syntax errors detected in index.php
+No syntax errors detected in rate.php
+No syntax errors detected in svg.php
+No syntax errors detected in transport.php
+No syntax errors detected in tests/core.php
+No syntax errors detected in tests/images.php
+No syntax errors detected in tests/rate.php
+No syntax errors detected in tests/transport.php
+PASS public IPv4
+PASS loopback blocked
+PASS private blocked
+PASS CGNAT blocked
+PASS IPv6 blocked
+PASS relative URL
+PASS scheme blocked
+PASS PNG metadata
+PASS hash
+PASS tracking host
+PASS tracking size
+PASS normal image
+PASS reject 0
+PASS reject 1
+PASS rate 1
+PASS rate 2
+PASS rate 3
+PASS rate 4
+PASS rate 5
+PASS rate 6
+PASS rate 7
+PASS token 1
+PASS token 2
+PASS token 3
+PASS token 4
+PASS token 5
+PASS token 6
+PASS JS syntax
+PASS queue pause and resume timer
+PASS SVG basic
+PASS SVG script
+PASS SVG external
+PASS SVG css
+PASS SVG entity
+PASS viewport 320
+PASS viewport 390
+PASS viewport 768
+PASS viewport 1366
+PASS viewport 1920
+PASS viewport 2560
+PASS viewport 3840
+PASS theme
+PASS sidebar
+PASS gallery mode
+PASS device report width
+PASS AI empty state
+PASS no uncaught browser errors
+PASS URL deduplication
+PASS tracking hidden
+PASS consent and fixture previews
+PASS content duplicate label
+PASS viewer
+PASS occurrence reconciliation
+PASS pagination
+PASS preflight api.php
+PASS denied origin api.php
+PASS missing token api.php
+PASS preflight image.php
+PASS denied origin image.php
+PASS missing token image.php
+PASS anonymous session without cookies
+PASS method enforcement
+PASS tampered token HTTP
+PASS authenticated HTTP reaches database boundary (driver unavailable)
