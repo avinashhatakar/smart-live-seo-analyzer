@@ -1,5 +1,7 @@
 # 🚀 Smart Live SEO Analyzer V3.5
 
+
+
 **GitHub Pages Edition | AI-powered Website Audit Platform**
 
 [![Live Website](https://img.shields.io/badge/Live-Website-brightgreen)](https://avinashhatakar.github.io/smart-live-seo-analyzer/)
@@ -9,10 +11,11 @@
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-purple)
 ![Status](https://img.shields.io/badge/Status-Development-orange)
 
-## 🌐 Live Website & Downloads
+## 🌐 Live Website
 
-- [Launch Live Website](https://avinashhatakar.github.io/smart-live-seo-analyzer/)
-- [GitHub Repository](https://github.com/avinashhatakar/smart-live-seo-analyzer)
+[![Launch Live Website](https://img.shields.io/badge/Launch-Live%20Website-brightgreen)](https://avinashhatakar.github.io/smart-live-seo-analyzer/Smart-Live-SEO-Analyzer-V3.5/frontend/)
+
+[🚀 Open Smart Live SEO Analyzer V3.5](https://avinashhatakar.github.io/smart-live-seo-analyzer/Smart-Live-SEO-Analyzer-V3.5/frontend/)
 - [Download ZIP from Releases](https://github.com/avinashhatakar/smart-live-seo-analyzer/releases)
 - [Download Repository Source](https://github.com/avinashhatakar/smart-live-seo-analyzer/archive/refs/heads/main.zip)
 
