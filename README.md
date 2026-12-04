@@ -1,295 +1,82 @@
-# 🚀 Smart Live SEO Analyzer
+# 🚀 Smart Live SEO Analyzer V3.5
 
-**V3.4 – Stable Image Engine | Ultimate AI SEO Platform**
+**GitHub Pages Edition | AI-powered Website Audit Platform**
 
-![Version](https://img.shields.io/badge/Version-3.4.0-blue)
+[![Live Website](https://img.shields.io/badge/Live-Website-brightgreen)](https://avinashhatakar.github.io/smart-live-seo-analyzer/)
+[![Source Code](https://img.shields.io/badge/GitHub-Source-black)](https://github.com/avinashhatakar/smart-live-seo-analyzer)
+[![Downloads](https://img.shields.io/badge/Download-Releases-blue)](https://github.com/avinashhatakar/smart-live-seo-analyzer/releases)
+![Version](https://img.shields.io/badge/Version-3.5-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-purple)
-![MySQL](https://img.shields.io/badge/Database-MySQL-orange)
-![Platform](https://img.shields.io/badge/Platform-Web-green)
-![Status](https://img.shields.io/badge/Status-Development-yellow)
-![Responsive](https://img.shields.io/badge/UI-Fully%20Responsive-blue)
+![Status](https://img.shields.io/badge/Status-Development-orange)
+
+## 🌐 Live Website & Downloads
+
+- [Launch Live Website](https://avinashhatakar.github.io/smart-live-seo-analyzer/)
+- [GitHub Repository](https://github.com/avinashhatakar/smart-live-seo-analyzer)
+- [Download ZIP from Releases](https://github.com/avinashhatakar/smart-live-seo-analyzer/releases)
+- [Download Repository Source](https://github.com/avinashhatakar/smart-live-seo-analyzer/archive/refs/heads/main.zip)
+
+The Pages URL is the intended frontend address; deployment has not been independently verified. A separately deployed PHP backend is required for live audits. The repository ZIP contains only the files committed to the main branch; publish the complete frontend/backend package as a release asset separately.
 
 ## 📖 About
 
-Smart Live SEO Analyzer is an AI-powered website auditing and SEO analysis platform designed for developers, SEO professionals, digital marketing agencies and website owners.
+Smart Live SEO Analyzer is a responsive website auditing platform with live SEO checks, image inspection, audit analytics and AI-assisted recommendations. V3.5 separates the static GitHub Pages frontend from the PHP/MySQL backend.
 
-The platform combines live website auditing, technical SEO analysis, image inspection, interactive analytics and AI-assisted recommendations in a modern responsive dashboard.
+## ✨ Features
 
-## ✨ Key Features
+- Multi-page SEO audits, metadata, headings, canonical URLs and security header checks.
+- Live progress using sequential authenticated HTTP requests.
+- SEO gauges, audit charts and detailed findings.
+- Image gallery, unique URL counts, repeated occurrences, ALT checks, dimensions, file sizes, pagination and category filters.
+- Restricted SVG-to-PNG conversion with optional Python/Cairo dependencies.
+- Image rate limiting, HTTP 429 handling and queue pause/resume.
+- AI SEO Studio with configurable compatible local or online AI endpoints.
+- JSON, CSV and print/save as PDF reports.
+- Responsive mobile, tablet, desktop, 2K and 4K layouts, dark/light themes and offline PWA shell.
+- Public access without login or manually entered access key.
+- Separate Playwright and Lighthouse CLI workers; device layout previews are not remote screenshots.
 
-### 🔍 Website SEO Analyzer
+## 🏗️ Architecture
 
-- Basic SEO analysis
-- Advanced SEO analysis
-- Live website scanning
-- Multi-page website auditing
-- SEO health score
-- Meta title and description analysis
-- Heading structure analysis
-- Canonical URL inspection
-- Open Graph analysis
-- HTTP and HTTPS checks
-- Security header inspection
-- Website response time analysis
+GitHub Pages (HTML/CSS/JavaScript) → HTTPS API (PHP) → MySQL
 
-### 🖼️ Ultimate Image Analyzer
+Cross-origin requests use an explicit CORS allowlist and anonymous signed session tokens. Tokens expire after two hours and remain in browser memory; refreshing requires a new scan. CORS alone does not prevent abuse.
 
-- Automatic image discovery
-- Real image thumbnails
-- Full-screen image viewer
-- Image gallery and list view
-- Unique image URL detection
-- Repeated image occurrence counting
-- Missing and empty ALT detection
-- Image dimensions and file sizes
-- Image format identification
-- SVG-to-PNG conversion
-- Tracking pixel filtering
-- Image pagination
-- Image category filters
-- Automatic image loading
-- Failed image retry
-- Image download progress
+## 📁 Complete release structure
 
-### 📊 Live Analytics
+```text
+frontend/   Static GitHub Pages files
+backend/    PHP API, database schema, workers and tests
+README.md
+DEPLOYMENT.md
+MIGRATION.md
+TESTING.txt
+```
 
-- SEO score gauges
-- Interactive charts
-- Audit progress indicators
-- SEO check results
-- Image statistics
-- Website health dashboard
-- Detailed audit findings
+## ⚙️ Deployment
 
-### 🤖 AI SEO Studio
+1. Upload the contents of `frontend/` to the repository root. Enable Settings → Pages → main → / (root).
+2. Deploy `backend/` on separate HTTPS PHP 8.2+ hosting with cURL, DOM and PDO MySQL enabled.
+3. Create a MySQL database and import the schema (on cPanel omit CREATE DATABASE and USE statements).
+4. Configure private server settings: `SEO_DSN`, `SEO_DB_USER`, `SEO_DB_PASSWORD`, `SEO_SESSION_SECRET`, `SEO_FRONTEND_ORIGINS` and `SEO_BACKEND_ORIGIN`.
+5. Set `SEO_FRONTEND_ORIGINS` to `https://avinashhatakar.github.io` (without the repository path).
+6. Edit `frontend/assets/backend-config.js` to point `window.SEO_API_BASE` to your actual HTTPS backend URL, including a trailing slash.
+7. Commit the frontend changes and test the session endpoint, live scan, gallery, AI, exports and rate limits.
 
-- AI-assisted SEO recommendations
-- SEO question and answer interface
-- Website audit interpretation
-- Online AI provider configuration
-- Local AI integration through compatible endpoints
-- Evidence-based recommendations
+For XAMPP, deploy the backend folder in htdocs, configure the database and secret, and use the matching localhost origin. See DEPLOYMENT.md and MIGRATION.md in the full release for details.
 
-AI features require a configured compatible AI provider.
+## 🔒 Security
 
-### 📱 Responsive Interface
+Keep database credentials, API keys and signing secrets server-side. Disable SMARTSEO_LOCAL_DEV on public hosting. Retain SSRF protections and rate limits. Configure administrator authentication separately. Do not expose the CLI browser worker to unrestricted public requests. Complete production security verification before public backend deployment.
 
-Designed for:
+## 🧪 Testing & Limitations
 
-- Mobile phones
-- Tablets
-- Laptops
-- Desktop computers
-- 2K displays
-- 4K displays
-
-Includes collapsible sidebar, premium dashboard, dark mode, light mode and system theme.
-
-### 📄 Reports
-
-- JSON export
-- CSV export
-- Print and Save as PDF
-- Saved audit report support
-
-### 🛡️ Security
-
-- SSRF protection
-- Public URL validation
-- Private IP restrictions
-- Secure image fetching
-- Image size restrictions
-- SVG content validation
-- SQL prepared statements
-- Image request rate limiting
-- Separate development and public limits
-
-## 🆕 What's New in V3.4
-
-- Fixed hardcoded image request limit.
-- Added configurable hourly image limits.
-- Added localhost development mode.
-- Added HTTP 429 handling.
-- Added Retry-After support.
-- Automatic image queue pause and resume.
-- Improved rate-limit error handling.
-- Preserved existing SVG security checks.
-- Improved image loading stability.
-
-| Configuration | Default limit |
-|---|---:|
-| Local development | 2,000 requests/hour |
-| Public access | 200 requests/hour |
-
-## 🛠️ Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Frontend structure |
-| CSS3 | Responsive dashboard |
-| JavaScript | Interactive interface |
-| PHP | Backend processing |
-| MySQL | Database |
-| Python | SVG conversion |
-| CairoSVG | SVG rasterization |
-| MSYS2 | Windows Cairo runtime |
-| Playwright | Optional browser testing worker |
-| Lighthouse | Optional performance auditing worker |
-| Apache | Web server |
-
-## 💻 System Requirements
-
-- Windows or compatible Linux environment
-- PHP 8.2 or newer
-- MySQL or compatible MariaDB
-- Apache web server
-- PHP cURL, DOM and PDO MySQL extensions
-- Python for SVG conversion
-- Cairo runtime
-- Node.js for optional browser workers
-- Internet connection for live website audits
-
-## ⚙️ Installation
-
-### 1. Download the project
-
-Download the latest ZIP from the repository's Releases section or clone the repository.
-
-### 2. Extract the project
-
-For XAMPP, extract the project into:
-
-`C:\xampp\htdocs\Smart-Live-SEO-Analyzer-V3.4`
-
-### 3. Start XAMPP
-
-Start Apache and MySQL from the XAMPP Control Panel.
-
-### 4. Configure the database
-
-- Create a MySQL database.
-- Import the supplied database schema for a new installation.
-- Update the database settings in `config.php`.
-- For existing installations, follow the migration documentation.
-
-### 5. Install SVG dependencies
-
-Run:
-
-`python -m pip install cairosvg defusedxml pillow`
-
-Windows users also need the Cairo native runtime.
-
-### 6. Configure Apache
-
-Add the following settings to Apache's `httpd.conf`, adjusting paths for your installation:
-
-`SetEnv SMARTSEO_SVG_PYTHON "C:/Python314/python.exe"`
-
-`SetEnv CAIROCFFI_DLL_DIRECTORIES "C:/msys64/ucrt64/bin"`
-
-For private localhost development only:
-
-`SetEnv SMARTSEO_LOCAL_DEV "1"`
-
-Restart Apache after saving the configuration.
-
-### 7. Open the application
-
-http://localhost/Smart-Live-SEO-Analyzer-V3.4/
-
-## 🧪 Testing
-
-The V3.4 build testing report records 43 passed automated checks.
-
-| Test category | Passed |
-|---|---:|
-| PHP syntax validation | 14 |
-| Core and security tests | 7 |
-| Image metadata tests | 7 |
-| Rate-limit tests | 7 |
-| JavaScript syntax tests | 2 |
-| Queue timer test | 1 |
-| SVG conversion and security tests | 5 |
-| **Total** | **43** |
-
-Refer to `TESTING.txt` for detailed testing information.
-
-## 🚧 Known Limitations
-
-- Persistent server-side image caching is pending.
-- Cross-scan image download deduplication is pending.
-- Advanced browser worker dashboard integration is incomplete.
-- Some complex SVG files may be rejected for security reasons.
-- Live MySQL integration testing remains pending.
-- Full browser queue integration testing remains pending.
-- Production security and load testing are required.
-- Standalone SVG conversion without Cairo is planned.
-
-This version is intended for development and local testing.
-
-## 🗺️ Development Roadmap
-
-### V3.5 – Advanced Image Intelligence
-
-- Persistent image caching
-- Image optimization recommendations
-- Spacer image filtering
-- Advanced image format support
-- Image dependency diagnostics
-
-### V4.0 – Ultimate AI SEO Platform
-
-- Integrated Playwright browser auditing
-- Lighthouse dashboard integration
-- Real device-specific screenshots
-- Advanced technical SEO
-- Competitor analysis
-- Keyword research
-- Google Search Console integration
-- Google Analytics integration
-- Scheduled website audits
-- Advanced AI recommendations
-- Professional administration panel
-
-Roadmap features are planned, not currently guaranteed to be available.
-
-## 🌐 Deployment
-
-The application is designed for PHP-compatible environments such as:
-
-- XAMPP
-- Apache
-- cPanel hosting with supported dependencies
-- VPS hosting
-- Dedicated servers
-
-GitHub Pages does not support the PHP and MySQL backend.
-
-Production deployment requires additional security verification. Never enable local development mode on public hosting.
-
-## 🔒 Responsible Usage
-
-Use this software responsibly. Respect website access restrictions, robots policies, rate limits and applicable laws.
-
-Do not upload database credentials, API keys or private configuration values to public repositories.
-
-## 🤝 Contributing
-
-Contributions, bug reports, security improvements and feature suggestions are welcome.
+The supplied V3.5 testing report records 80 successful checks across syntax, unit, HTTP and browser fixture tests. Actual GitHub Pages deployment, live MySQL, external scanning, AI integration and cross-origin browser integration remain unverified. Persistent image caching and production security verification are pending. SVG support is restricted; Playwright and Lighthouse remain separate CLI workers.
 
 ## 👨‍💻 Developer
 
-**Avinash Hatakar**
+[Avinash Hatakar](https://github.com/avinashhatakar)
 
-GitHub: https://github.com/avinashhatakar
+⭐ Star the repository if you find the project useful.
 
-## ⭐ Support
-
-If you find this project useful, consider starring the repository.
-
----
-
-**Smart Live SEO Analyzer – Analyze. Optimize. Improve.**
-
-Built with PHP, MySQL, JavaScript and AI-assisted development.
+**Analyze. Optimize. Improve.**
